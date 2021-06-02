@@ -119,6 +119,7 @@ type BlockChain struct {
     - The central system *listens* to all users, *distributes* work to miners and *broadcasts* message to all parties involved, all at (roughly) the same time.
     - To implement this feature, a network protocol like WebSocket or REST is required.
 - The other missing feature is the distributed ledger nature of a blockchain system. Again this is related to the above bullet point. Once the first miner declares successful mining, it will immediately distribute the mined block to all miners for validation. The newly mined block will only be included once enough miners acknowledge the victory. 
+- ***Transaction fee***: the receiver bears the fee.
 - ***Block size***: I limit the number of selected Tx instead of the block size (easy to code). In BTC protocol, the block size is limited by 1MB; in Ethereum, the block size is subject to how many units of gas can be spent per block.
 - ***Coinbase transaction/Block mining rewards***
     - In a BTC system, there is no explicit concept of ```sender``` or ```receiver```, instead it contains ```input``` and ```output```. BTC coinbase transaction contains a single input. This is input is not used, and it contains 32 bytes zeros as the previous tx. 
