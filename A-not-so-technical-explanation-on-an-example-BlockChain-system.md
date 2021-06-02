@@ -113,13 +113,18 @@ type BlockChain struct {
 
 <br />
 
-## Notes on the missing features
-- As we mentioned, the most important feature that this problem missed compared to a true blockchain system is the asynchronous nature.
-    - Treat a blockchain application as a chat app.
-    - The central system *listens* to all users, *distributes* work to miners and *broadcast* message to all parties involved, all at (roughly) the same time.
+## Notes on the differences and missing features
+- As we mentioned, the most important feature that this repo missed upon is the asynchronous nature.
+    - Treat a full-size blockchain application like a chat app.
+    - The central system *listens* to all users, *distributes* work to miners and *broadcasts* message to all parties involved, all at (roughly) the same time.
     - To implement this feature, a network protocol like WebSocket or REST is required.
-- The other missing feature is the distributed ledger nature of a blockchain system. Again this is related to the above bullet point. Once the first miner declares successful mining, it will distribute the mined block to all miners for validation. The newly mined block will only be included once enough miners acknowledge the victory. 
-- Building a full system requires much more beyond this mini example, here in this repo I build the minimum to help to understand the core concepts.
+- The other missing feature is the distributed ledger nature of a blockchain system. Again this is related to the above bullet point. Once the first miner declares successful mining, it will immediately distribute the mined block to all miners for validation. The newly mined block will only be included once enough miners acknowledge the victory. 
+- ***Block size***: I limit the number of selected Tx instead of the block size (easy to code). In BTC protocol, the block size is limited by 1MB; in Ethereum, the block size is subject to how many units of gas can be spent per block.
+- ***Coinbase transaction/Block mining rewards***
+    - In a BTC system, there is no explicit concept of ```sender``` or ```receiver```, instead it contains ```input``` and ```output```. BTC coinbase transaction contains a single input. This is input is not used, and it contains 32 bytes zeros as the previous tx. 
+    - The ETH system employs a *state* system (A transfer eth to B, the state shifts), there is no *coinbase* transaction, so there is no transaction for mining reward. The miner who successfully mines the block simply *gets* a reward (say, 2 ETH), and the state simply *changes* to reflect the balance increments in the miner's account.
+    - In this repo, I've created a ```coinbase``` account, and allocate some money at the beginning. In each block, the first transaction is a transaction from the coinbase account to the miner's account. In my opinion, it is easier to understand in this way (as if there is a central bank, which of course against the concept of decentralized finance).
+- Building a full system requires much more beyond this mini example, here in this repo I build the minimum with the intention to understand the core concepts.
 
 <br />
 
@@ -134,3 +139,5 @@ type BlockChain struct {
 - [Recover ECDSA public key](https://stackoverflow.com/questions/51111605/how-do-i-recover-ecdsa-public-key-correctly-from-hashed-message-and-signature-in)
 - [Ethereum implementation in Golang](https://goethereumbook.org/signature-verify/)
 - [Bitcoin cookbook](https://github.com/bitcoinbook/bitcoinbook)
+- [Ethereum contract call vs. transaction](https://ethereum.stackexchange.com/questions/765/what-is-the-difference-between-a-transaction-and-a-call)
+- [Ethereum block data explain](https://www.anyblockanalytics.com/blog/why-reading-data-from-the-ethereum-blockchain-is-hard-and-how-to-speed-it-up/)
