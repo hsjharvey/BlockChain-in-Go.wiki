@@ -108,7 +108,7 @@ type BlockChain struct {
     - We then use the SHA256 protocol to hash this long string to generate the ```BlockHash```
     - The objective here is to find a ```Nonce``` such that the result ```BlockHash``` has the first ***n*** sub-string of it to match the difficulty level.
         - e.g. if the difficulty level is set to be 2, then a successful ```BlockHash``` must start with ```"01"```; if the difficulty level is 3, then the successful ```BlockHash``` must start with ```"012"```.
-        - Here the difficulty Obviously increasing the difficulty level requires the miner to conduct much more computations.
+        - Obviously increasing the difficulty level requires the miners to conduct much more computations.
     - Once a ```Nonce``` is found such that the problem is solved, the miner declares successful mining of the block and sends the block to the blockchain.
 
 <br />
