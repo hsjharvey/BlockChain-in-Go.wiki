@@ -11,7 +11,7 @@
     - One can encrypt a message using a public key, and the private key can be used to decrypt it.
     - One can use the private to *sign* a message, and the public key can be used to verify the signature. (This is the use-case for a typical blockchain protocol).
 2. A private-public key pair can be generated using some standard/protocol (e.g. RSA or ECDSA). Effectively it is a mathematical design in which we can generate two series of different random numbers. The two series of numbers are mathematically related and have the property such that it is easy to retrieve the public one from the private one while almost impossible to do the reverse operation.
-3. From a finance and transaction perspective, I intend to explain the concepts using the following analogy: private key <=> bank password; public key<=> bank account number; address <=> bank card number. 
+3. From a finance and transaction perspective, private key <=> bank password; public key<=> bank account number; address <=> bank card number. 
     - However, in the blockchain case, if one knows the private key(bank password), they can calculate the public key (bank account number).
 4. An *address* is a series of masked (hashed) numbers from the public key. It is effectively an identifier that can be used to send/receive money from others.
 
@@ -39,10 +39,10 @@ type Transaction struct {
         - Here the TimeStamp is the number of nanoseconds from now to 0:00:00 UTC on Jan. 1st, 1970  (UNIX format).
     - Then we use a hash function (SHA256) to convert the hashstring into a series of numbers.
     - The beauty of the hash function is that if the hashstring changes a little bit the hash will be massively different.
-3. Once a transaction is initialized, the user may ***sign*** the transaction use the private key. This is the second layer of the generic transaction validity protocol.
+3. Once a transaction is initialized, the user may ***sign*** the transaction using the private key. This is the second layer of the generic transaction validity protocol.
     - Here we use the Keccak256 (used by Ethereum) to again mask/hash the HashString generated above.
-    - Then we ***sign*** the transaction. The signature is another series of alphabet/number combination.
-4. After the transaction is signed, it is sent to a pool where all pending transactions are, waiting for the miners to pick it up.
+    - Then we ***sign*** the transaction. The signature is another series of alphabet/number combinations.
+4. After the transaction is signed, it is sent to a pool where all pending transactions are waiting for the miners to pick up.
 ```golang
 type MEMPool struct {
 	pendingTransactions []Transaction
@@ -70,7 +70,7 @@ type Block struct {
     - In a Bitcoin system, it is referred to as *block height*.
     - Often you will hear the concept of *number of confirmations*, meaning how many blocks have been mined/confirmed after the block where the transaction belongs to.
 3. Each miner initializes their own new block, and start to perform mining. The TimeStamp records when the first miner successfully mine/confirm the block.
-4. The rest of the information will be explained separately in the following section.
+4. The rest of the information is explained separately in the following section.
 
 
 <br />
@@ -116,7 +116,7 @@ type BlockChain struct {
 ## Notes on the differences and missing features
 - As we mentioned, the most important feature that this repo missed upon is the asynchronous nature.
     - Treat a full-size blockchain application like a chat app.
-    - The central system *listens* to all users, *distributes* work to miners and *broadcasts* message to all parties involved, all at (roughly) the same time.
+    - The central system *listens* to all users, *distributes* work to miners and *broadcasts* messages to all parties involved, all at (roughly) the same time.
     - To implement this feature, a network protocol like WebSocket or REST is required.
 - The other missing feature is the distributed ledger nature of a blockchain system. Again this is related to the above bullet point. Once the first miner declares successful mining, it will immediately distribute the mined block to all miners for validation. The newly mined block will only be included once enough miners acknowledge the victory. 
 - ***Transaction fee***: the receiver bears the fee.
