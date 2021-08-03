@@ -114,7 +114,7 @@ type BlockChain struct {
 <br />
 
 ## Notes on the differences and missing features
-- As we mentioned, the most important feature that this repo missed upon is the asynchronous nature.
+- As I have mentioned above, the most important feature that this repo missed upon is the asynchronous nature.
     - Treat a full-size blockchain application like a chat app.
     - The central system *listens* to all users, *distributes* work to miners and *broadcasts* messages to all parties involved, all at (roughly) the same time.
     - To implement this feature, a network protocol like WebSocket or REST is required.
