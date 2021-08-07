@@ -93,7 +93,7 @@ type BlockChain struct {
 ## Miner and Mining
 (see ```./src/blockchain_management```)
 1. The process of mining involves the following steps:
-    1. Miners select transactions in the memory pool based fees.
+    1. Miners select transactions in the memory pool based on fee rankings.
     2. Mines verify the validity of each transaction based on two requirements:
         - If *From* address has enough balance to cover the *Amount* plus *Fee*.
         - If the *signature* can be verified.
