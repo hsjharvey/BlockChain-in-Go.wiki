@@ -1,5 +1,5 @@
 ## General
-1. The idea of this repo is to help newbies and myself understand the core functionality of a blockchain system, without getting involved in the asynchronous nature of the blockchain protocol. This wiki touches on some technical issues on a typical blockchain system, but everything is conducted in synchronous (i.e. sequential) order.
+1. The idea of this repo is to help me understand the core functionality of a blockchain protocol, without getting involved in the asynchronous part of the blockchain. The program first creates two users and one miner This wiki touches on some technical issues on a typical blockchain system, but everything is conducted in synchronous (i.e. sequential) order.
 2. In a short summary, the program first creates two **users** and one **miner**; it further creates a genesis block, which allocates some money to a user (bmm1). Then two users initialize three transactions between them, and the miner collects the transactions and mine a new block.
 <p align="center">
     <img src="https://github.com/hsjharvey/Notes-and-Presentations/blob/master/Presentations/2021_blockchain_illustration.png">
